@@ -28,7 +28,7 @@ def _anthropic(prompt: str, model: str, temperature: float | None) -> str:
     key = os.environ.get("ANTHROPIC_API_KEY", "")
     if not key:
         raise RuntimeError("ANTHROPIC_API_KEY is not set")
-    body = {"model": model, "max_tokens": 400, "system": SYSTEM,
+    body = {"model": model, "max_tokens": int(os.environ.get("JUDGE_MAX_TOKENS", "1500")), "system": SYSTEM,
             "messages": [{"role": "user", "content": prompt}]}
     if temperature is not None:
         body["temperature"] = temperature
@@ -98,9 +98,14 @@ def judge(question: str, answer: str, rubric: str,
     prompt = (f"CUSTOMER QUESTION:\n{question}\n\n"
               f"AGENT ANSWER:\n{answer}\n\n"
               f"RUBRIC:\n{rubric}\n\nJSON:")
-    raw = (_ollama(prompt, model, temperature)
-           if model.startswith("ollama:") or os.environ.get("JUDGE_BACKEND") == "ollama"
-           else _anthropic(prompt, model, temperature))
+    # L09 (ДЗ_8): Claude Sonnet 5.5 інколи повертав порожній текст при max_tokens=400
+    # (LB-10, 15.12.2026) — ліміт піднято до 1500, порожню відповідь перепитуємо до 3 разів.
+    for attempt in range(3):
+        raw = (_ollama(prompt, model, temperature)
+               if model.startswith("ollama:") or os.environ.get("JUDGE_BACKEND") == "ollama"
+               else _anthropic(prompt, model, temperature))
+        if (raw or "").strip():
+            break
     out = _parse(raw)
     out["judge_model"] = model
     out["rubric_version"] = RUBRIC_VERSION
