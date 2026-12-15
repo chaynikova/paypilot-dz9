@@ -76,6 +76,8 @@ def main():
 
     out = {"set": name, "set_hash": hashlib.sha256(path.read_bytes()).hexdigest()[:12],
            "judge_model": model, "temperature": temp, "runs": runs,
+           # ДЗ_8: версії рубрики з кейсів набору, щоб заява звірялася зі звітом
+           "rubric_versions": sorted({c["additional_metadata"].get("rubric_version", "") for c in cases}),
            "ran_at": datetime.now(timezone.utc).isoformat(),
            "self_consistency": [stable, n], "agreement": [agree, n],
            "agreement_wilson": [round(lo, 3), round(hi, 3)], "cases": rows}
