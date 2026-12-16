@@ -47,20 +47,35 @@ def main():
         sys.exit(f"немає label (розмітьте набір до прогону судді): {missing}")
 
     rows = []
+    calls = errors = quotes_found = 0
+    t_start = time.time()
     for c in cases:
         m = c["additional_metadata"]
         vs, quotes = [], []
         for _ in range(runs):
-            r = judge(c["input"], c["answer_under_test"], m["rubric"], model, temp)
+            calls += 1
+            try:
+                r = judge(c["input"], c["answer_under_test"], m["rubric"], model, temp)
+            except ValueError as e:  # L10: невалідний JSON / не PASS-FAIL → ERROR, прогін не падає
+                errors += 1
+                vs.append("ERROR"); quotes.append(""); print(f"  {c['id']}: ERROR {e}")
+                continue
             vs.append(r["verdict"]); quotes.append(r["quote"])
+            # L10: рівень 3 драбини — цитата має бути підрядком записаної відповіді агента
+            q = (r["quote"] or "").strip()
+            if q and q in c["answer_under_test"]:
+                quotes_found += 1
         major = Counter(vs).most_common(1)[0][0]
         rows.append({"id": c["id"], "label": m["label"], "disputed": bool(m.get("disputed")),
                      "verdicts": vs, "majority": major, "stable": len(set(vs)) == 1,
-                     "agree": major == m["label"], "quote_sample": quotes[0]})
+                     "agree": major == m["label"], "quote_sample": quotes[0],
+                     "quotes_found": sum(1 for q in quotes
+                                         if q.strip() and q.strip() in c["answer_under_test"])})
         print(f'{c["id"]:<8} мітка {m["label"]:<4} вердикти {"".join(v[0] for v in vs)}'
               f'  більшість {major:<4} {"збіг" if major == m["label"] else "РОЗБІГ"}'
               f'{"" if len(set(vs)) == 1 else "  (нестабільний)"}')
 
+    elapsed = round(time.time() - t_start, 1)
     n = len(rows)
     stable = sum(r["stable"] for r in rows)
     agree = sum(r["agree"] for r in rows)
@@ -73,6 +88,9 @@ def main():
         groups.setdefault(g, [0, 0]); groups[g][1] += 1; groups[g][0] += r["agree"]
     for g, (k, t) in sorted(groups.items()):
         print(f"  {g:<16} збіглося {k} з {t}")
+    print(f"без валідного JSON (ERROR): {errors} з {calls} викликів")
+    print(f"цитату знайдено у відповіді: {quotes_found} з {calls} викликів")
+    print(f"час прогону: {elapsed} с, викликів {calls}, середній виклик {elapsed / max(calls, 1):.2f} с")
 
     out = {"set": name, "set_hash": hashlib.sha256(path.read_bytes()).hexdigest()[:12],
            "judge_model": model, "temperature": temp, "runs": runs,
@@ -80,7 +98,12 @@ def main():
            "rubric_versions": sorted({c["additional_metadata"].get("rubric_version", "") for c in cases}),
            "ran_at": datetime.now(timezone.utc).isoformat(),
            "self_consistency": [stable, n], "agreement": [agree, n],
-           "agreement_wilson": [round(lo, 3), round(hi, 3)], "cases": rows}
+           "agreement_wilson": [round(lo, 3), round(hi, 3)],
+           # L10: формат виклику, час і перевірка цитати кодом
+           "judge_format": os.environ.get("JUDGE_FORMAT", "json") if model.startswith("ollama:") else "n/a (cloud)",
+           "calls": calls, "errors": errors, "quotes_found": [quotes_found, calls],
+           "elapsed": elapsed, "t_call_mean": round(elapsed / max(calls, 1), 2),
+           "cases": rows}
     rep = ROOT / "reports"; rep.mkdir(exist_ok=True)
     f = rep / f"calibration-{name}-{time.strftime('%Y%m%dT%H%M%S')}.json"
     f.write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")

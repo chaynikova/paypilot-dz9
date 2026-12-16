@@ -17,7 +17,9 @@ for r in (a, b):
     sc = r["self_consistency"]
     passes = sum(c["majority"] == "PASS" for c in r["cases"])
     print(f'{r["judge_model"]:<28} узгодженість {k}/{n} = {p:.2f} ({lo:.2f}–{hi:.2f}, ±{h:.2f}); '
-          f'самоузгодженість {sc[0]}/{sc[1]}; більшість PASS: {passes}/{n}; temp={r["temperature"]}')
+          f'самоузгодженість {sc[0]}/{sc[1]}; більшість PASS: {passes}/{n}; temp={r["temperature"]}; '
+          f'elapsed={r.get("elapsed", "—")} с; t_call={r.get("t_call_mean", "—")} с; '
+          f'ERROR={r.get("errors", "—")}; цитату знайдено={r.get("quotes_found", "—")}')
 (pa, loa, hia, _), (pb, lob, hib, _) = (wilson(*r["agreement"]) for r in (a, b))
 overlap = max(loa, lob) <= min(hia, hib)
 print("інтервали перекриваються: судді за цим набором НЕ розрізняються" if overlap
@@ -25,3 +27,12 @@ print("інтервали перекриваються: судді за цим �
 ca = {c["id"]: c for c in a["cases"]}
 diff = [i for i, c in ((c["id"], c) for c in b["cases"]) if i in ca and ca[i]["majority"] != c["majority"]]
 print("кейси з різним вердиктом:", diff or "немає")
+# L10: розклад промахів по групах набору для кожного судді
+for r in (a, b):
+    groups = {}
+    for c in r["cases"]:
+        g = "спірні" if c["disputed"] else ("очевидні " + c["label"])
+        groups.setdefault(g, []);
+        if not c["agree"]:
+            groups[g].append(f'{c["id"]}({"".join(v[0] for v in c["verdicts"])})')
+    print(f'промахи {r["judge_model"]}: ' + "; ".join(f"{g}: {', '.join(v) or '0'}" for g, v in sorted(groups.items())))

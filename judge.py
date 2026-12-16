@@ -62,19 +62,54 @@ def _anthropic(prompt: str, model: str, temperature: float | None) -> str:
     raise RuntimeError("judge unreachable")
 
 
+# L10: схема виходу судді для structured outputs (Ollama, параметр format).
+JUDGE_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "verdict": {"type": "string", "enum": ["PASS", "FAIL"]},
+        "trigger": {"type": "string"},
+        "evidence_turn": {"type": "integer"},
+        "quote": {"type": "string"},
+    },
+    "required": ["verdict", "trigger", "evidence_turn", "quote"],
+}
+
+
+def _ollama_format():
+    """JUDGE_FORMAT: schema (схема JUDGE_SCHEMA) | json (лише валідний JSON, як на L09) | none."""
+    mode = os.environ.get("JUDGE_FORMAT", "json").strip().lower()
+    if mode == "schema":
+        return JUDGE_SCHEMA
+    if mode == "json":
+        return "json"
+    if mode == "none":
+        return None
+    raise ValueError(f"JUDGE_FORMAT must be schema | json | none, got {mode!r}")
+
+
 def _ollama(prompt: str, model: str, temperature: float | None) -> str:
-    ""
+    """Локальний суддя через Ollama /api/generate."""
     base = os.environ.get("OLLAMA_URL", "http://host.docker.internal:11434")
     model = model.removeprefix("ollama:")
-    payload = json.dumps({
-        "model": model, "stream": False, "format": "json",
+    body = {
+        "model": model, "stream": False,
         "options": {"temperature": 0 if temperature is None else temperature},
+        "keep_alive": os.environ.get("OLLAMA_KEEP_ALIVE", "30m"),
         "system": SYSTEM, "prompt": prompt,
-    }).encode("utf-8")
+    }
+    # Qwen3.5 та інші «thinking»-моделі: режим одного виклику без міркувань (OLLAMA_THINK=1 вмикає)
+    body["think"] = os.environ.get("OLLAMA_THINK", "0").lower() in ("1", "true", "yes")
+    if os.environ.get("OLLAMA_NUM_CTX"):
+        body["options"]["num_ctx"] = int(os.environ["OLLAMA_NUM_CTX"])
+    fmt = _ollama_format()
+    if fmt is not None:
+        body["format"] = fmt
+    payload = json.dumps(body).encode("utf-8")
     req = urllib.request.Request(
         base.rstrip("/") + "/api/generate", data=payload,
         headers={"Content-Type": "application/json"})
-    with _opener.open(req, timeout=180) as r:
+    timeout = int(os.environ.get("OLLAMA_TIMEOUT", "600"))
+    with _opener.open(req, timeout=timeout) as r:
         return json.loads(r.read().decode("utf-8")).get("response", "")
 
 
@@ -109,6 +144,8 @@ def judge(question: str, answer: str, rubric: str,
     out = _parse(raw)
     out["judge_model"] = model
     out["rubric_version"] = RUBRIC_VERSION
+    if model.startswith("ollama:") or os.environ.get("JUDGE_BACKEND") == "ollama":
+        out["judge_format"] = os.environ.get("JUDGE_FORMAT", "json")
     return out
 
 
