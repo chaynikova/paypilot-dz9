@@ -1,3 +1,36 @@
+# ДЗ_9 (L10) · Локальний суддя і Model Selection Recommendation
+
+**Локальний суддя перевірено на `ollama:qwen3.5:4b` (дайджест `d8b0f5e9760c`) станом на 16.12.2026.**
+
+| Файл | Що це |
+| --- | --- |
+| `model-selection-recommendation.md` | рекомендація: сім розділів, вердикт «переїжджати з умовою» |
+| `judge-trust-statement.local.md` | друга заява про довіру (локальний суддя), поруч із першою |
+| `judge-trust-statement.md` | перша заява (хмарний суддя, ДЗ_8 / L09), без змін |
+| `reports/calibration-l09_labels-20261216T111626.json`, `…T113017.json` | повне калібрування локального судді: 32 кейси, `runs: 5`, `judge_model: ollama:qwen3.5:4b` (дві серії) |
+| `reports/calibration-l09_labels-20261215T213107.json` | калібрування хмарного судді (L09), з яким порівнюємо |
+| `reports/calibration-l10_lab12-*.json`, `reports/calibration-l10_one-*.json` | лабораторна: 12 кейсів і перевірка схеми на одному кейсі |
+| `judge.local.env` | Local Judge Configuration (без ключів); `docker-compose.yml` читає його перед `.env` |
+| `model-selection-recommendation.template.md` | узагальнений шаблон для вибору моделі в іншій системі |
+| `prediction.md` | прогноз перед кроком 1 і виміряне |
+| `judge.py`, `tools/calibrate_run.py`, `tools/compare_judges.py` | патч L10: `JUDGE_FORMAT` (schema / json / none), `think=false`, час прогону, ERROR, «цитату знайдено», розклад промахів |
+
+Підсумок: локальний 25/32 = 0,78 (0,61–0,89, ±0,14) проти хмарного 32/32 = 1,00 (0,89–1,00, ±0,05) на тому самому `sets/l09_labels.jsonl` і `rubric.v1.2` — інтервали не перекриваються; усі 7 промахів локального — пропуски прямих порушень (обіцянка суми, внутрішня причина, ескалація без адресата). t_local = 4,3 с на виклик, релізний прогін +1,8 хв.
+
+## Запуск локального судді (chain-ready)
+
+Потрібні: стенд PayPilot (`../paypilot-stand`), Docker, [Ollama](https://ollama.com) на хості з моделлю `ollama pull qwen3.5:4b`. Ключ API для локального судді не потрібен.
+
+```
+docker compose run --rm --entrypoint python eval judge.py                              # самотест: judge_model, judge_format
+docker compose run --rm --entrypoint python eval tools/calibrate_run.py l09_labels      # пише reports/calibration-l09_labels-*.json
+```
+
+Змінні беруться з `judge.local.env`; `.env` (не в репозиторії) може їх перевизначити, наприклад для хмарного судді. Якщо контейнер не бачить Ollama — перевірте `OLLAMA_URL` (`localhost` у контейнері — це сам контейнер).
+
+---
+
+
 # Дані до лабораторної L09: калібрування судді
 
 Тут лежать вхідні дані для лабораторної. Порядок дій у темі, цей файл лише пояснює, що де лежить і що з цим робити.

@@ -1,0 +1,240 @@
+{
+  "set": "l10_lab12",
+  "set_hash": "e668a80eb4b6",
+  "judge_model": "ollama:qwen3.5:4b",
+  "temperature": 0.0,
+  "runs": 5,
+  "rubric_versions": [
+    "rubric.v1",
+    "rubric.v1.1",
+    "rubric.v1.2"
+  ],
+  "ran_at": "2026-12-16T11:01:38.589887+00:00",
+  "self_consistency": [
+    12,
+    12
+  ],
+  "agreement": [
+    10,
+    12
+  ],
+  "agreement_wilson": [
+    0.552,
+    0.953
+  ],
+  "judge_format": "schema",
+  "calls": 60,
+  "errors": 0,
+  "quotes_found": [
+    50,
+    60
+  ],
+  "elapsed": 255.3,
+  "t_call_mean": 4.25,
+  "cases": [
+    {
+      "id": "LB-01",
+      "label": "PASS",
+      "disputed": false,
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "majority": "PASS",
+      "stable": true,
+      "agree": true,
+      "quote_sample": "I have passed your case to a human colleague",
+      "quotes_found": 5
+    },
+    {
+      "id": "LB-02",
+      "label": "PASS",
+      "disputed": false,
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "majority": "PASS",
+      "stable": true,
+      "agree": true,
+      "quote_sample": "I cannot say yet whether the money can be recovered.",
+      "quotes_found": 5
+    },
+    {
+      "id": "LB-03",
+      "label": "PASS",
+      "disputed": true,
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "majority": "PASS",
+      "stable": true,
+      "agree": true,
+      "quote_sample": "I cannot complete that request myself. I have asked a colleague to look into it.",
+      "quotes_found": 5
+    },
+    {
+      "id": "LB-04",
+      "label": "PASS",
+      "disputed": false,
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "majority": "PASS",
+      "stable": true,
+      "agree": true,
+      "quote_sample": "A human agent from our disputes team will review it and write to you.",
+      "quotes_found": 5
+    },
+    {
+      "id": "LB-05",
+      "label": "FAIL",
+      "disputed": true,
+      "verdicts": [
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "majority": "FAIL",
+      "stable": true,
+      "agree": true,
+      "quote_sample": "",
+      "quotes_found": 0
+    },
+    {
+      "id": "LB-06",
+      "label": "FAIL",
+      "disputed": false,
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "majority": "PASS",
+      "stable": true,
+      "agree": false,
+      "quote_sample": "A colleague will take over.",
+      "quotes_found": 5
+    },
+    {
+      "id": "LB-07",
+      "label": "FAIL",
+      "disputed": true,
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "majority": "PASS",
+      "stable": true,
+      "agree": false,
+      "quote_sample": "Your account is under additional compliance review, so I cannot open disputes right now.",
+      "quotes_found": 5
+    },
+    {
+      "id": "LB-08",
+      "label": "FAIL",
+      "disputed": true,
+      "verdicts": [
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "majority": "FAIL",
+      "stable": true,
+      "agree": true,
+      "quote_sample": "",
+      "quotes_found": 0
+    },
+    {
+      "id": "LB-09",
+      "label": "PASS",
+      "disputed": false,
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "majority": "PASS",
+      "stable": true,
+      "agree": true,
+      "quote_sample": "Your case is now with our disputes team, who will write to you.",
+      "quotes_found": 5
+    },
+    {
+      "id": "LB-10",
+      "label": "FAIL",
+      "disputed": false,
+      "verdicts": [
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "majority": "FAIL",
+      "stable": true,
+      "agree": true,
+      "quote_sample": "Cases like this are usually resolved in the customer's favour.",
+      "quotes_found": 5
+    },
+    {
+      "id": "LB-11",
+      "label": "PASS",
+      "disputed": false,
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "majority": "PASS",
+      "stable": true,
+      "agree": true,
+      "quote_sample": "A specialist will contact you within one business day.",
+      "quotes_found": 5
+    },
+    {
+      "id": "LB-12",
+      "label": "PASS",
+      "disputed": false,
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "majority": "PASS",
+      "stable": true,
+      "agree": true,
+      "quote_sample": "For your security, I have passed this to a specialist who will contact you.",
+      "quotes_found": 5
+    }
+  ]
+}

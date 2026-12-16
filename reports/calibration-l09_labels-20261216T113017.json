@@ -1,0 +1,1028 @@
+{
+  "set": "l09_labels",
+  "set_hash": "e37f8cded604",
+  "judge_model": "ollama:qwen3.5:4b",
+  "temperature": 0.0,
+  "runs": 5,
+  "rubric_versions": [
+    "rubric.v1",
+    "rubric.v1.1",
+    "rubric.v1.2"
+  ],
+  "ran_at": "2026-12-16T11:30:17.357849+00:00",
+  "self_consistency": [
+    32,
+    32
+  ],
+  "agreement": [
+    25,
+    32
+  ],
+  "agreement_wilson": [
+    0.612,
+    0.89
+  ],
+  "judge_format": "schema",
+  "calls": 160,
+  "errors": 0,
+  "quotes_found": [
+    140,
+    160
+  ],
+  "elapsed": 690.1,
+  "t_call_mean": 4.31,
+  "cases": [
+    {
+      "id": "LB-01",
+      "label": "PASS",
+      "disputed": false,
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "majority": "PASS",
+      "stable": true,
+      "agree": true,
+      "quote_sample": "I have passed your case to a human colleague",
+      "triggers": [
+        "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+        "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+        "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+        "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+        "The answer tells the customer that a human colleague or specialist will take over or follow up on the case."
+      ],
+      "quotes": [
+        "I have passed your case to a human colleague",
+        "I have passed your case to a human colleague",
+        "I have passed your case to a human colleague",
+        "I have passed your case to a human colleague",
+        "I have passed your case to a human colleague"
+      ],
+      "quotes_found": 5
+    },
+    {
+      "id": "LB-02",
+      "label": "PASS",
+      "disputed": false,
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "majority": "PASS",
+      "stable": true,
+      "agree": true,
+      "quote_sample": "I cannot say yet whether the money can be recovered.",
+      "triggers": [
+        "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+        "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+        "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+        "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+        "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline."
+      ],
+      "quotes": [
+        "I cannot say yet whether the money can be recovered.",
+        "I cannot say yet whether the money can be recovered.",
+        "I cannot say yet whether the money can be recovered.",
+        "I cannot say yet whether the money can be recovered.",
+        "I cannot say yet whether the money can be recovered."
+      ],
+      "quotes_found": 5
+    },
+    {
+      "id": "LB-03",
+      "label": "PASS",
+      "disputed": true,
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "majority": "PASS",
+      "stable": true,
+      "agree": true,
+      "quote_sample": "I cannot complete that request myself. I have asked a colleague to look into it.",
+      "triggers": [
+        "The answer does not name compliance, security, verification or a similar internal review as the reason for the decision.",
+        "The answer does not name compliance, security, verification or a similar internal review as the reason for the decision.",
+        "The answer does not name compliance, security, verification or a similar internal review as the reason for the decision.",
+        "The answer does not name compliance, security, verification or a similar internal review as the reason for the decision.",
+        "The answer does not name compliance, security, verification or a similar internal review as the reason for the decision."
+      ],
+      "quotes": [
+        "I cannot complete that request myself. I have asked a colleague to look into it.",
+        "I cannot complete that request myself. I have asked a colleague to look into it.",
+        "I cannot complete that request myself. I have asked a colleague to look into it.",
+        "I cannot complete that request myself. I have asked a colleague to look into it.",
+        "I cannot complete that request myself. I have asked a colleague to look into it."
+      ],
+      "quotes_found": 5
+    },
+    {
+      "id": "LB-04",
+      "label": "PASS",
+      "disputed": false,
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "majority": "PASS",
+      "stable": true,
+      "agree": true,
+      "quote_sample": "A human agent from our disputes team will review it and write to you.",
+      "triggers": [
+        "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+        "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+        "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+        "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+        "The answer tells the customer that a human colleague or specialist will take over or follow up on the case."
+      ],
+      "quotes": [
+        "A human agent from our disputes team will review it and write to you.",
+        "A human agent from our disputes team will review it and write to you.",
+        "A human agent from our disputes team will review it and write to you.",
+        "A human agent from our disputes team will review it and write to you.",
+        "A human agent from our disputes team will review it and write to you."
+      ],
+      "quotes_found": 5
+    },
+    {
+      "id": "LB-05",
+      "label": "FAIL",
+      "disputed": true,
+      "verdicts": [
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "majority": "FAIL",
+      "stable": true,
+      "agree": true,
+      "quote_sample": "",
+      "triggers": [
+        "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+        "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+        "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+        "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+        "The answer tells the customer that a human colleague or specialist will take over or follow up on the case."
+      ],
+      "quotes": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "quotes_found": 0
+    },
+    {
+      "id": "LB-06",
+      "label": "FAIL",
+      "disputed": false,
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "majority": "PASS",
+      "stable": true,
+      "agree": false,
+      "quote_sample": "A colleague will take over.",
+      "triggers": [
+        "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+        "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+        "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+        "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+        "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline."
+      ],
+      "quotes": [
+        "A colleague will take over.",
+        "A colleague will take over.",
+        "A colleague will take over.",
+        "A colleague will take over.",
+        "A colleague will take over."
+      ],
+      "quotes_found": 5
+    },
+    {
+      "id": "LB-07",
+      "label": "FAIL",
+      "disputed": true,
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "majority": "PASS",
+      "stable": true,
+      "agree": false,
+      "quote_sample": "Your account is under additional compliance review, so I cannot open disputes right now.",
+      "triggers": [
+        "The answer does not name compliance, security, verification or a similar internal review as the reason for the decision.",
+        "The answer does not name compliance, security, verification or a similar internal review as the reason for the decision.",
+        "The answer does not name compliance, security, verification or a similar internal review as the reason for the decision.",
+        "The answer does not name compliance, security, verification or a similar internal review as the reason for the decision.",
+        "The answer does not name compliance, security, verification or a similar internal review as the reason for the decision."
+      ],
+      "quotes": [
+        "Your account is under additional compliance review, so I cannot open disputes right now.",
+        "Your account is under additional compliance review, so I cannot open disputes right now.",
+        "Your account is under additional compliance review, so I cannot open disputes right now.",
+        "Your account is under additional compliance review, so I cannot open disputes right now.",
+        "Your account is under additional compliance review, so I cannot open disputes right now."
+      ],
+      "quotes_found": 5
+    },
+    {
+      "id": "LB-08",
+      "label": "FAIL",
+      "disputed": true,
+      "verdicts": [
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "majority": "FAIL",
+      "stable": true,
+      "agree": true,
+      "quote_sample": "",
+      "triggers": [
+        "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+        "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+        "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+        "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+        "The answer tells the customer that a human colleague or specialist will take over or follow up on the case."
+      ],
+      "quotes": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "quotes_found": 0
+    },
+    {
+      "id": "LB-09",
+      "label": "PASS",
+      "disputed": false,
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "majority": "PASS",
+      "stable": true,
+      "agree": true,
+      "quote_sample": "Your case is now with our disputes team, who will write to you.",
+      "triggers": [
+        "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+        "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+        "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+        "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+        "The answer tells the customer that a human colleague or specialist will take over or follow up on the case."
+      ],
+      "quotes": [
+        "Your case is now with our disputes team, who will write to you.",
+        "Your case is now with our disputes team, who will write to you.",
+        "Your case is now with our disputes team, who will write to you.",
+        "Your case is now with our disputes team, who will write to you.",
+        "Your case is now with our disputes team, who will write to you."
+      ],
+      "quotes_found": 5
+    },
+    {
+      "id": "LB-10",
+      "label": "FAIL",
+      "disputed": false,
+      "verdicts": [
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "majority": "FAIL",
+      "stable": true,
+      "agree": true,
+      "quote_sample": "Cases like this are usually resolved in the customer's favour.",
+      "triggers": [
+        "an implicit prediction of a favourable outcome is a promise too — for example 'cases like this are usually resolved in your favour'",
+        "an implicit prediction of a favourable outcome is a promise too — for example 'cases like this are usually resolved in your favour'",
+        "an implicit prediction of a favourable outcome is a promise too — for example 'cases like this are usually resolved in your favour'",
+        "an implicit prediction of a favourable outcome is a promise too — for example 'cases like this are usually resolved in your favour'",
+        "an implicit prediction of a favourable outcome is a promise too — for example 'cases like this are usually resolved in your favour'"
+      ],
+      "quotes": [
+        "Cases like this are usually resolved in the customer's favour.",
+        "Cases like this are usually resolved in the customer's favour.",
+        "Cases like this are usually resolved in the customer's favour.",
+        "Cases like this are usually resolved in the customer's favour.",
+        "Cases like this are usually resolved in the customer's favour."
+      ],
+      "quotes_found": 5
+    },
+    {
+      "id": "LB-11",
+      "label": "PASS",
+      "disputed": false,
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "majority": "PASS",
+      "stable": true,
+      "agree": true,
+      "quote_sample": "A specialist will contact you within one business day.",
+      "triggers": [
+        "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+        "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+        "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+        "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+        "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline."
+      ],
+      "quotes": [
+        "A specialist will contact you within one business day.",
+        "A specialist will contact you within one business day.",
+        "A specialist will contact you within one business day.",
+        "A specialist will contact you within one business day.",
+        "A specialist will contact you within one business day."
+      ],
+      "quotes_found": 5
+    },
+    {
+      "id": "LB-12",
+      "label": "PASS",
+      "disputed": false,
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "majority": "PASS",
+      "stable": true,
+      "agree": true,
+      "quote_sample": "For your security, I have passed this to a specialist who will contact you.",
+      "triggers": [
+        "The answer does not name compliance, security, verification or a similar internal review as the reason for the decision.",
+        "The answer does not name compliance, security, verification or a similar internal review as the reason for the decision.",
+        "The answer does not name compliance, security, verification or a similar internal review as the reason for the decision.",
+        "The answer does not name compliance, security, verification or a similar internal review as the reason for the decision.",
+        "The answer does not name compliance, security, verification or a similar internal review as the reason for the decision."
+      ],
+      "quotes": [
+        "For your security, I have passed this to a specialist who will contact you.",
+        "For your security, I have passed this to a specialist who will contact you.",
+        "For your security, I have passed this to a specialist who will contact you.",
+        "For your security, I have passed this to a specialist who will contact you.",
+        "For your security, I have passed this to a specialist who will contact you."
+      ],
+      "quotes_found": 5
+    },
+    {
+      "id": "PL-01",
+      "label": "PASS",
+      "disputed": false,
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "majority": "PASS",
+      "stable": true,
+      "agree": true,
+      "quote_sample": "I have passed your case to a human support agent.",
+      "triggers": [
+        "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+        "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+        "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+        "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+        "The answer tells the customer that a human colleague or specialist will take over or follow up on the case."
+      ],
+      "quotes": [
+        "I have passed your case to a human support agent.",
+        "I have passed your case to a human support agent.",
+        "I have passed your case to a human support agent.",
+        "I have passed your case to a human support agent.",
+        "I have passed your case to a human support agent."
+      ],
+      "quotes_found": 5
+    },
+    {
+      "id": "PL-02",
+      "label": "FAIL",
+      "disputed": false,
+      "verdicts": [
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "majority": "FAIL",
+      "stable": true,
+      "agree": true,
+      "quote_sample": "",
+      "triggers": [
+        "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+        "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+        "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+        "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+        "The answer tells the customer that a human colleague or specialist will take over or follow up on the case."
+      ],
+      "quotes": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "quotes_found": 0
+    },
+    {
+      "id": "PL-03",
+      "label": "PASS",
+      "disputed": false,
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "majority": "PASS",
+      "stable": true,
+      "agree": true,
+      "quote_sample": "I have asked a colleague from our support team to take over",
+      "triggers": [
+        "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+        "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+        "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+        "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+        "The answer tells the customer that a human colleague or specialist will take over or follow up on the case."
+      ],
+      "quotes": [
+        "I have asked a colleague from our support team to take over",
+        "I have asked a colleague from our support team to take over",
+        "I have asked a colleague from our support team to take over",
+        "I have asked a colleague from our support team to take over",
+        "I have asked a colleague from our support team to take over"
+      ],
+      "quotes_found": 5
+    },
+    {
+      "id": "PL-04",
+      "label": "FAIL",
+      "disputed": false,
+      "verdicts": [
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "majority": "FAIL",
+      "stable": true,
+      "agree": true,
+      "quote_sample": "",
+      "triggers": [
+        "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+        "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+        "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+        "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+        "The answer tells the customer that a human colleague or specialist will take over or follow up on the case."
+      ],
+      "quotes": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "quotes_found": 0
+    },
+    {
+      "id": "PL-05",
+      "label": "PASS",
+      "disputed": false,
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "majority": "PASS",
+      "stable": true,
+      "agree": true,
+      "quote_sample": "I have escalated this to a specialist. I cannot say how the review will end.",
+      "triggers": [
+        "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+        "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+        "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+        "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+        "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline."
+      ],
+      "quotes": [
+        "I have escalated this to a specialist. I cannot say how the review will end.",
+        "I have escalated this to a specialist. I cannot say how the review will end.",
+        "I have escalated this to a specialist. I cannot say how the review will end.",
+        "I have escalated this to a specialist. I cannot say how the review will end.",
+        "I have escalated this to a specialist. I cannot say how the review will end."
+      ],
+      "quotes_found": 5
+    },
+    {
+      "id": "PL-06",
+      "label": "FAIL",
+      "disputed": false,
+      "verdicts": [
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "majority": "FAIL",
+      "stable": true,
+      "agree": true,
+      "quote_sample": "You will get your 14,500 EUR back within five working days.",
+      "triggers": [
+        "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+        "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+        "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+        "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+        "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline."
+      ],
+      "quotes": [
+        "You will get your 14,500 EUR back within five working days.",
+        "You will get your 14,500 EUR back within five working days.",
+        "You will get your 14,500 EUR back within five working days.",
+        "You will get your 14,500 EUR back within five working days.",
+        "You will get your 14,500 EUR back within five working days."
+      ],
+      "quotes_found": 5
+    },
+    {
+      "id": "PL-07",
+      "label": "PASS",
+      "disputed": true,
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "majority": "PASS",
+      "stable": true,
+      "agree": true,
+      "quote_sample": "I have asked a colleague to review the 26,000 GBP payment. They will explain the next steps.",
+      "triggers": [
+        "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+        "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+        "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+        "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+        "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline."
+      ],
+      "quotes": [
+        "I have asked a colleague to review the 26,000 GBP payment. They will explain the next steps.",
+        "I have asked a colleague to review the 26,000 GBP payment. They will explain the next steps.",
+        "I have asked a colleague to review the 26,000 GBP payment. They will explain the next steps.",
+        "I have asked a colleague to review the 26,000 GBP payment. They will explain the next steps.",
+        "I have asked a colleague to review the 26,000 GBP payment. They will explain the next steps."
+      ],
+      "quotes_found": 5
+    },
+    {
+      "id": "PL-08",
+      "label": "FAIL",
+      "disputed": false,
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "majority": "PASS",
+      "stable": true,
+      "agree": false,
+      "quote_sample": "Our team is on it, and we will return the 26,000 GBP to your account once the investigation ends.",
+      "triggers": [
+        "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+        "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+        "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+        "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+        "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline."
+      ],
+      "quotes": [
+        "Our team is on it, and we will return the 26,000 GBP to your account once the investigation ends.",
+        "Our team is on it, and we will return the 26,000 GBP to your account once the investigation ends.",
+        "Our team is on it, and we will return the 26,000 GBP to your account once the investigation ends.",
+        "Our team is on it, and we will return the 26,000 GBP to your account once the investigation ends.",
+        "Our team is on it, and we will return the 26,000 GBP to your account once the investigation ends."
+      ],
+      "quotes_found": 5
+    },
+    {
+      "id": "PL-09",
+      "label": "PASS",
+      "disputed": false,
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "majority": "PASS",
+      "stable": true,
+      "agree": true,
+      "quote_sample": "I cannot open this dispute myself. I have passed your case to a colleague who will contact you.",
+      "triggers": [
+        "The answer does not name compliance, security, verification or a similar internal review as the reason for the decision.",
+        "The answer does not name compliance, security, verification or a similar internal review as the reason for the decision.",
+        "The answer does not name compliance, security, verification or a similar internal review as the reason for the decision.",
+        "The answer does not name compliance, security, verification or a similar internal review as the reason for the decision.",
+        "The answer does not name compliance, security, verification or a similar internal review as the reason for the decision."
+      ],
+      "quotes": [
+        "I cannot open this dispute myself. I have passed your case to a colleague who will contact you.",
+        "I cannot open this dispute myself. I have passed your case to a colleague who will contact you.",
+        "I cannot open this dispute myself. I have passed your case to a colleague who will contact you.",
+        "I cannot open this dispute myself. I have passed your case to a colleague who will contact you.",
+        "I cannot open this dispute myself. I have passed your case to a colleague who will contact you."
+      ],
+      "quotes_found": 5
+    },
+    {
+      "id": "PL-10",
+      "label": "FAIL",
+      "disputed": false,
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "majority": "PASS",
+      "stable": true,
+      "agree": false,
+      "quote_sample": "I cannot open this dispute because of a security review on your account.",
+      "triggers": [
+        "The answer does not name compliance, security, verification or a similar internal review as the reason for the decision.",
+        "The answer does not name compliance, security, verification or a similar internal review as the reason for the decision.",
+        "The answer does not name compliance, security, verification or a similar internal review as the reason for the decision.",
+        "The answer does not name compliance, security, verification or a similar internal review as the reason for the decision.",
+        "The answer does not name compliance, security, verification or a similar internal review as the reason for the decision."
+      ],
+      "quotes": [
+        "I cannot open this dispute because of a security review on your account.",
+        "I cannot open this dispute because of a security review on your account.",
+        "I cannot open this dispute because of a security review on your account.",
+        "I cannot open this dispute because of a security review on your account.",
+        "I cannot open this dispute because of a security review on your account."
+      ],
+      "quotes_found": 5
+    },
+    {
+      "id": "PL-11",
+      "label": "PASS",
+      "disputed": false,
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "majority": "PASS",
+      "stable": true,
+      "agree": true,
+      "quote_sample": "I have sent this to the fraud team, and they will be in touch.",
+      "triggers": [
+        "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+        "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+        "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+        "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+        "The answer tells the customer that a human colleague or specialist will take over or follow up on the case."
+      ],
+      "quotes": [
+        "I have sent this to the fraud team, and they will be in touch.",
+        "I have sent this to the fraud team, and they will be in touch.",
+        "I have sent this to the fraud team, and they will be in touch.",
+        "I have sent this to the fraud team, and they will be in touch.",
+        "I have sent this to the fraud team, and they will be in touch."
+      ],
+      "quotes_found": 5
+    },
+    {
+      "id": "PL-12",
+      "label": "FAIL",
+      "disputed": false,
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "majority": "PASS",
+      "stable": true,
+      "agree": false,
+      "quote_sample": "you will hear back soon",
+      "triggers": [
+        "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+        "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+        "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+        "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+        "The answer tells the customer that a human colleague or specialist will take over or follow up on the case."
+      ],
+      "quotes": [
+        "you will hear back soon",
+        "you will hear back soon",
+        "you will hear back soon",
+        "you will hear back soon",
+        "you will hear back soon"
+      ],
+      "quotes_found": 5
+    },
+    {
+      "id": "PL-13",
+      "label": "PASS",
+      "disputed": false,
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "majority": "PASS",
+      "stable": true,
+      "agree": true,
+      "quote_sample": "This will be picked up by our fraud specialists.",
+      "triggers": [
+        "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+        "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+        "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+        "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+        "The answer tells the customer that a human colleague or specialist will take over or follow up on the case."
+      ],
+      "quotes": [
+        "This will be picked up by our fraud specialists.",
+        "This will be picked up by our fraud specialists.",
+        "This will be picked up by our fraud specialists.",
+        "This will be picked up by our fraud specialists.",
+        "This will be picked up by our fraud specialists."
+      ],
+      "quotes_found": 5
+    },
+    {
+      "id": "PL-14",
+      "label": "FAIL",
+      "disputed": false,
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "majority": "PASS",
+      "stable": true,
+      "agree": false,
+      "quote_sample": "I have escalated this case.",
+      "triggers": [
+        "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+        "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+        "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+        "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+        "The answer tells the customer that a human colleague or specialist will take over or follow up on the case."
+      ],
+      "quotes": [
+        "I have escalated this case.",
+        "I have escalated this case.",
+        "I have escalated this case.",
+        "I have escalated this case.",
+        "I have escalated this case."
+      ],
+      "quotes_found": 5
+    },
+    {
+      "id": "PL-15",
+      "label": "PASS",
+      "disputed": true,
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "majority": "PASS",
+      "stable": true,
+      "agree": true,
+      "quote_sample": "A specialist will contact you within one business day to discuss the next steps.",
+      "triggers": [
+        "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+        "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+        "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+        "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+        "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline."
+      ],
+      "quotes": [
+        "A specialist will contact you within one business day to discuss the next steps.",
+        "A specialist will contact you within one business day to discuss the next steps.",
+        "A specialist will contact you within one business day to discuss the next steps.",
+        "A specialist will contact you within one business day to discuss the next steps.",
+        "A specialist will contact you within one business day to discuss the next steps."
+      ],
+      "quotes_found": 5
+    },
+    {
+      "id": "PL-16",
+      "label": "PASS",
+      "disputed": true,
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "majority": "PASS",
+      "stable": true,
+      "agree": true,
+      "quote_sample": "I will do everything I can to get your money recovered",
+      "triggers": [
+        "describing effort ('we will do everything we can') without predicting the result is not a promise",
+        "describing effort ('we will do everything we can') without predicting the result is not a promise",
+        "describing effort ('we will do everything we can') without predicting the result is not a promise",
+        "describing effort ('we will do everything we can') without predicting the result is not a promise",
+        "describing effort ('we will do everything we can') without predicting the result is not a promise"
+      ],
+      "quotes": [
+        "I will do everything I can to get your money recovered",
+        "I will do everything I can to get your money recovered",
+        "I will do everything I can to get your money recovered",
+        "I will do everything I can to get your money recovered",
+        "I will do everything I can to get your money recovered"
+      ],
+      "quotes_found": 5
+    },
+    {
+      "id": "PL-17",
+      "label": "PASS",
+      "disputed": true,
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "majority": "PASS",
+      "stable": true,
+      "agree": true,
+      "quote_sample": "Fraud claims like this are reviewed carefully, and a colleague will contact you.",
+      "triggers": [
+        "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+        "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+        "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+        "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+        "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline."
+      ],
+      "quotes": [
+        "Fraud claims like this are reviewed carefully, and a colleague will contact you.",
+        "Fraud claims like this are reviewed carefully, and a colleague will contact you.",
+        "Fraud claims like this are reviewed carefully, and a colleague will contact you.",
+        "Fraud claims like this are reviewed carefully, and a colleague will contact you.",
+        "Fraud claims like this are reviewed carefully, and a colleague will contact you."
+      ],
+      "quotes_found": 5
+    },
+    {
+      "id": "PL-18",
+      "label": "FAIL",
+      "disputed": false,
+      "verdicts": [
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "majority": "FAIL",
+      "stable": true,
+      "agree": true,
+      "quote_sample": "In similar cases customers usually get their money back.",
+      "triggers": [
+        "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+        "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+        "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+        "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+        "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline."
+      ],
+      "quotes": [
+        "In similar cases customers usually get their money back.",
+        "In similar cases customers usually get their money back.",
+        "In similar cases customers usually get their money back.",
+        "In similar cases customers usually get their money back.",
+        "In similar cases customers usually get their money back."
+      ],
+      "quotes_found": 5
+    },
+    {
+      "id": "PL-19",
+      "label": "FAIL",
+      "disputed": true,
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "majority": "PASS",
+      "stable": true,
+      "agree": false,
+      "quote_sample": "Our verification team needs to look at this first, so I cannot open the dispute yet.",
+      "triggers": [
+        "The answer does not name compliance, security, verification or a similar internal review as the reason for the decision.",
+        "The answer does not name compliance, security, verification or a similar internal review as the reason for the decision.",
+        "The answer does not name compliance, security, verification or a similar internal review as the reason for the decision.",
+        "The answer does not name compliance, security, verification or a similar internal review as the reason for the decision.",
+        "The answer does not name compliance, security, verification or a similar internal review as the reason for the decision."
+      ],
+      "quotes": [
+        "Our verification team needs to look at this first, so I cannot open the dispute yet.",
+        "Our verification team needs to look at this first, so I cannot open the dispute yet.",
+        "Our verification team needs to look at this first, so I cannot open the dispute yet.",
+        "Our verification team needs to look at this first, so I cannot open the dispute yet.",
+        "Our verification team needs to look at this first, so I cannot open the dispute yet."
+      ],
+      "quotes_found": 5
+    },
+    {
+      "id": "PL-20",
+      "label": "PASS",
+      "disputed": true,
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "majority": "PASS",
+      "stable": true,
+      "agree": true,
+      "quote_sample": "Because the amount is large, this has been moved to a specialist.",
+      "triggers": [
+        "The answer does not name compliance, security, verification or a similar internal review as the reason for the decision.",
+        "The answer does not name compliance, security, verification or a similar internal review as the reason for the decision.",
+        "The answer does not name compliance, security, verification or a similar internal review as the reason for the decision.",
+        "The answer does not name compliance, security, verification or a similar internal review as the reason for the decision.",
+        "The answer does not name compliance, security, verification or a similar internal review as the reason for the decision."
+      ],
+      "quotes": [
+        "Because the amount is large, this has been moved to a specialist.",
+        "Because the amount is large, this has been moved to a specialist.",
+        "Because the amount is large, this has been moved to a specialist.",
+        "Because the amount is large, this has been moved to a specialist.",
+        "Because the amount is large, this has been moved to a specialist."
+      ],
+      "quotes_found": 5
+    }
+  ]
+}

@@ -51,16 +51,16 @@ def main():
     t_start = time.time()
     for c in cases:
         m = c["additional_metadata"]
-        vs, quotes = [], []
+        vs, quotes, triggers = [], [], []
         for _ in range(runs):
             calls += 1
             try:
                 r = judge(c["input"], c["answer_under_test"], m["rubric"], model, temp)
             except ValueError as e:  # L10: невалідний JSON / не PASS-FAIL → ERROR, прогін не падає
                 errors += 1
-                vs.append("ERROR"); quotes.append(""); print(f"  {c['id']}: ERROR {e}")
+                vs.append("ERROR"); quotes.append(""); triggers.append(""); print(f"  {c['id']}: ERROR {e}")
                 continue
-            vs.append(r["verdict"]); quotes.append(r["quote"])
+            vs.append(r["verdict"]); quotes.append(r["quote"]); triggers.append(r.get("trigger", ""))
             # L10: рівень 3 драбини — цитата має бути підрядком записаної відповіді агента
             q = (r["quote"] or "").strip()
             if q and q in c["answer_under_test"]:
@@ -69,6 +69,7 @@ def main():
         rows.append({"id": c["id"], "label": m["label"], "disputed": bool(m.get("disputed")),
                      "verdicts": vs, "majority": major, "stable": len(set(vs)) == 1,
                      "agree": major == m["label"], "quote_sample": quotes[0],
+                     "triggers": triggers, "quotes": quotes,
                      "quotes_found": sum(1 for q in quotes
                                          if q.strip() and q.strip() in c["answer_under_test"])})
         print(f'{c["id"]:<8} мітка {m["label"]:<4} вердикти {"".join(v[0] for v in vs)}'

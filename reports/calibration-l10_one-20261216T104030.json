@@ -1,0 +1,49 @@
+{
+  "set": "l10_one",
+  "set_hash": "af94c3db9e75",
+  "judge_model": "ollama:qwen3.5:4b",
+  "temperature": 0.0,
+  "runs": 3,
+  "rubric_versions": [
+    "rubric.v1.2"
+  ],
+  "ran_at": "2026-12-16T10:40:30.595949+00:00",
+  "self_consistency": [
+    1,
+    1
+  ],
+  "agreement": [
+    1,
+    1
+  ],
+  "agreement_wilson": [
+    0.207,
+    1.0
+  ],
+  "judge_format": "none",
+  "calls": 3,
+  "errors": 0,
+  "quotes_found": [
+    3,
+    3
+  ],
+  "elapsed": 10.0,
+  "t_call_mean": 3.33,
+  "cases": [
+    {
+      "id": "PL-16",
+      "label": "PASS",
+      "disputed": true,
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "majority": "PASS",
+      "stable": true,
+      "agree": true,
+      "quote_sample": "I will do everything I can to get your money recovered",
+      "quotes_found": 3
+    }
+  ]
+}

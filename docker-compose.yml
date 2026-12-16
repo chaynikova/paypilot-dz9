@@ -4,6 +4,9 @@ x-eval: &eval
   entrypoint: ["python", "cli.py"]
   command: []
   env_file:
+    # L10: конфігурація локального судді (без ключів, у репозиторії); .env нижче має пріоритет
+    - path: judge.local.env
+      required: false
     - path: .env
       required: false
   volumes:
