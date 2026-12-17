@@ -1,0 +1,4 @@
+# ДЗ_9: набори й звіти зберігаються з LF на будь-якій ОС, щоб set_hash не залежав від Windows (CRLF)
+*.jsonl text eol=lf
+*.json text eol=lf
+*.toml text eol=lf

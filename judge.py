@@ -23,6 +23,10 @@ the answer supports the verdict, use an empty quote."""
 
 _opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 
+# ДЗ_9 (за коментарем ментора): облік токенів кожного виклику судді — з поля usage відповіді
+# Anthropic API та prompt_eval_count / eval_count Ollama. calibrate_run.py записує їх у звіт.
+USAGE = {"input_tokens": 0, "output_tokens": 0, "api_calls": 0}
+
 
 def _anthropic(prompt: str, model: str, temperature: float | None) -> str:
     key = os.environ.get("ANTHROPIC_API_KEY", "")
@@ -42,6 +46,10 @@ def _anthropic(prompt: str, model: str, temperature: float | None) -> str:
         try:
             with _opener.open(req, timeout=60) as r:
                 data = json.loads(r.read().decode("utf-8"))
+                u = data.get("usage", {})
+                USAGE["input_tokens"] += int(u.get("input_tokens", 0))
+                USAGE["output_tokens"] += int(u.get("output_tokens", 0))
+                USAGE["api_calls"] += 1
                 return "".join(b.get("text", "") for b in data.get("content", []))
         except urllib.error.HTTPError as e:
             detail = e.read().decode("utf-8")[:200]
@@ -59,6 +67,13 @@ def _anthropic(prompt: str, model: str, temperature: float | None) -> str:
                 delay *= 2
                 continue
             raise RuntimeError(f"judge {e.code}: {detail}") from e
+        except (urllib.error.URLError, ConnectionError, TimeoutError) as e:
+            # ДЗ_9: обрив мережі (напр. SSL EOF) — повторюємо виклик з паузою, а не обриваємо прогін
+            if attempt < 3:
+                time.sleep(delay)
+                delay *= 2
+                continue
+            raise RuntimeError(f"judge network error: {e}") from e
     raise RuntimeError("judge unreachable")
 
 
@@ -110,7 +125,11 @@ def _ollama(prompt: str, model: str, temperature: float | None) -> str:
         headers={"Content-Type": "application/json"})
     timeout = int(os.environ.get("OLLAMA_TIMEOUT", "600"))
     with _opener.open(req, timeout=timeout) as r:
-        return json.loads(r.read().decode("utf-8")).get("response", "")
+        data = json.loads(r.read().decode("utf-8"))
+        USAGE["input_tokens"] += int(data.get("prompt_eval_count", 0))
+        USAGE["output_tokens"] += int(data.get("eval_count", 0))
+        USAGE["api_calls"] += 1
+        return data.get("response", "")
 
 
 def _parse(raw: str) -> dict:

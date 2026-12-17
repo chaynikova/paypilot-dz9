@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from judge import judge  # noqa: E402
+from judge import judge, USAGE  # noqa: E402
 
 
 def wilson(k, n, z=1.96):
@@ -92,6 +92,12 @@ def main():
     print(f"без валідного JSON (ERROR): {errors} з {calls} викликів")
     print(f"цитату знайдено у відповіді: {quotes_found} з {calls} викликів")
     print(f"час прогону: {elapsed} с, викликів {calls}, середній виклик {elapsed / max(calls, 1):.2f} с")
+    local = model.startswith("ollama:") or os.environ.get("JUDGE_BACKEND") == "ollama"
+    price_in = 0.0 if local else float(os.environ.get("JUDGE_PRICE_IN", "0"))
+    price_out = 0.0 if local else float(os.environ.get("JUDGE_PRICE_OUT", "0"))
+    cost = USAGE["input_tokens"] / 1e6 * price_in + USAGE["output_tokens"] / 1e6 * price_out
+    print(f"токени: вхід {USAGE['input_tokens']}, вихід {USAGE['output_tokens']} (викликів API {USAGE['api_calls']}); "
+          f"ціна за прайсом ${price_in}/${price_out} за 1 млн → ${cost:.4f}")
 
     out = {"set": name, "set_hash": hashlib.sha256(path.read_bytes()).hexdigest()[:12],
            "judge_model": model, "temperature": temp, "runs": runs,
@@ -104,6 +110,11 @@ def main():
            "judge_format": os.environ.get("JUDGE_FORMAT", "json") if model.startswith("ollama:") else "n/a (cloud)",
            "calls": calls, "errors": errors, "quotes_found": [quotes_found, calls],
            "elapsed": elapsed, "t_call_mean": round(elapsed / max(calls, 1), 2),
+           # ДЗ_9: токени з відповідей моделі й ціна за прайсом (USD за 1 млн токенів; для локальної моделі 0)
+           "tokens": {"input": USAGE["input_tokens"], "output": USAGE["output_tokens"],
+                      "api_calls": USAGE["api_calls"]},
+           "price_usd_per_mtok": {"input": price_in, "output": price_out},
+           "cost_usd": round(USAGE["input_tokens"] / 1e6 * price_in + USAGE["output_tokens"] / 1e6 * price_out, 4),
            "cases": rows}
     rep = ROOT / "reports"; rep.mkdir(exist_ok=True)
     f = rep / f"calibration-{name}-{time.strftime('%Y%m%dT%H%M%S')}.json"
